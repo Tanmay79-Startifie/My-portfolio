@@ -110,6 +110,7 @@
     @apply font-sans antialiased bg-background text-foreground;
     overflow-x: hidden;
     scroll-behavior: smooth;
+    padding-bottom: 2rem;
   }
 
   /* Custom scrollbar */

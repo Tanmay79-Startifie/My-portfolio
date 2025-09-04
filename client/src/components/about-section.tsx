@@ -12,7 +12,7 @@ export default function AboutSection() {
   ];
 
   return (
-    <section id="about" className="py-12 sm:py-16 lg:py-20 relative">
+    <section id="about" className="py-12 sm:py-16 lg:py-20 relative scroll-mt-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           <div className="space-y-6 lg:space-y-8">

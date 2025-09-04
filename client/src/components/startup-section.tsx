@@ -30,7 +30,7 @@ export default function StartupSection() {
   ];
 
   return (
-    <section id="startup" className="py-12 sm:py-16 lg:py-20 relative overflow-hidden">
+    <section id="startup" className="py-12 sm:py-16 lg:py-20 relative overflow-hidden scroll-mt-20">
       <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5"></div>
       
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

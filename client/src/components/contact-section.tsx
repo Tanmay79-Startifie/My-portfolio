@@ -73,7 +73,7 @@ export default function ContactSection() {
   ];
 
   return (
-    <section id="contact" className="py-12 sm:py-16 lg:py-20 relative overflow-hidden">
+    <section id="contact" className="py-12 sm:py-16 lg:py-20 relative overflow-hidden scroll-mt-20">
       <div className="absolute inset-0 bg-gradient-to-t from-primary/5 to-transparent"></div>
       
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
