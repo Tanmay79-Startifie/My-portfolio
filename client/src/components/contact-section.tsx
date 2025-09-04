@@ -73,20 +73,20 @@ export default function ContactSection() {
   ];
 
   return (
-    <section id="contact" className="py-20 relative overflow-hidden">
+    <section id="contact" className="py-12 sm:py-16 lg:py-20 relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-t from-primary/5 to-transparent"></div>
       
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6" data-testid="contact-heading">
+        <div className="text-center mb-8 sm:mb-12 lg:mb-16">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6" data-testid="contact-heading">
             <span className="text-primary">&lt;</span>Contact<span className="text-primary">/&gt;</span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="contact-description">
+          <p className="text-base sm:text-lg lg:text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="contact-description">
             Ready to collaborate? Let's build something amazing together. Drop me a message and let's start the conversation.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
           {/* Contact Form */}
           <div className="terminal p-6" data-testid="contact-form-container">
             <div className="terminal-header">

@@ -66,28 +66,28 @@ export default function ProjectsSection() {
   ];
 
   return (
-    <section id="projects" className="py-20 bg-muted/20">
+    <section id="projects" className="py-12 sm:py-16 lg:py-20 bg-muted/20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6" data-testid="projects-heading">
+        <div className="text-center mb-8 sm:mb-12 lg:mb-16">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6" data-testid="projects-heading">
             <span className="text-primary">&lt;</span>Projects<span className="text-primary">/&gt;</span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="projects-description">
+          <p className="text-base sm:text-lg lg:text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="projects-description">
             A showcase of my recent work, from web applications to mobile apps and everything in between.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {projects.map((project, index) => (
-            <div key={project.id} className="project-card p-6 relative z-10" data-testid={`project-card-${project.id}`}>
+            <div key={project.id} className="project-card p-4 sm:p-6 relative z-10" data-testid={`project-card-${project.id}`}>
               <img 
                 src={project.image} 
                 alt={`${project.title} interface`}
-                className="w-full h-48 object-cover rounded-lg mb-4"
+                className="w-full h-40 sm:h-48 object-cover rounded-lg mb-3 sm:mb-4"
                 data-testid={`project-image-${project.id}`}
               />
               
-              <div className="space-y-4">
+              <div className="space-y-3 sm:space-y-4">
                 <div className="flex flex-wrap gap-2">
                   {project.technologies.map((tech, techIndex) => (
                     <span 
@@ -100,17 +100,17 @@ export default function ProjectsSection() {
                   ))}
                 </div>
                 
-                <h3 className="text-xl font-bold text-foreground" data-testid={`project-title-${project.id}`}>
+                <h3 className="text-lg sm:text-xl font-bold text-foreground" data-testid={`project-title-${project.id}`}>
                   {project.title}
                 </h3>
-                <p className="text-muted-foreground" data-testid={`project-description-${project.id}`}>
+                <p className="text-sm sm:text-base text-muted-foreground" data-testid={`project-description-${project.id}`}>
                   {project.description}
                 </p>
                 
-                <div className="flex gap-4">
+                <div className="flex gap-3 sm:gap-4">
                   <a 
                     href={project.liveDemo}
-                    className="text-primary hover:text-primary/80 transition-colors flex items-center"
+                    className="text-primary hover:text-primary/80 transition-colors flex items-center text-sm sm:text-base"
                     data-testid={`link-demo-${project.id}`}
                   >
                     <ExternalLink className="w-4 h-4 mr-2" />
@@ -118,7 +118,7 @@ export default function ProjectsSection() {
                   </a>
                   <a 
                     href={project.github}
-                    className="text-muted-foreground hover:text-foreground transition-colors flex items-center"
+                    className="text-muted-foreground hover:text-foreground transition-colors flex items-center text-sm sm:text-base"
                     data-testid={`link-github-${project.id}`}
                   >
                     <Github className="w-4 h-4 mr-2" />
@@ -130,8 +130,8 @@ export default function ProjectsSection() {
           ))}
         </div>
 
-        <div className="text-center mt-16">
-          <Button className="bg-primary text-primary-foreground px-8 py-4 font-semibold hover:bg-primary/90 transition-all duration-300 hover:scale-105 glow" data-testid="button-view-all-projects">
+        <div className="text-center mt-8 sm:mt-12 lg:mt-16">
+          <Button className="bg-primary text-primary-foreground px-6 sm:px-8 py-3 sm:py-4 font-semibold hover:bg-primary/90 transition-all duration-300 hover:scale-105 glow text-sm sm:text-base" data-testid="button-view-all-projects">
             <Github className="w-4 h-4 mr-2" />
             View All Projects on GitHub
           </Button>

@@ -20,50 +20,50 @@ export default function Navigation() {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 nav-backdrop">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <div className="text-xl font-bold font-mono text-primary" data-testid="logo">
+        <div className="flex items-center justify-between h-14 sm:h-16">
+          <div className="text-lg sm:text-xl font-bold font-mono text-primary" data-testid="logo">
             &lt;TS /&gt;
           </div>
           
-          <div className="hidden md:flex space-x-8">
+          <div className="hidden md:flex space-x-4 lg:space-x-8">
             <button
               onClick={() => scrollToSection("home")}
-              className="text-foreground hover:text-primary transition-colors duration-300 font-medium"
+              className="text-foreground hover:text-primary transition-colors duration-300 font-medium text-sm lg:text-base"
               data-testid="nav-home"
             >
               Home
             </button>
             <button
               onClick={() => scrollToSection("about")}
-              className="text-foreground hover:text-primary transition-colors duration-300 font-medium"
+              className="text-foreground hover:text-primary transition-colors duration-300 font-medium text-sm lg:text-base"
               data-testid="nav-about"
             >
               About
             </button>
             <button
               onClick={() => scrollToSection("projects")}
-              className="text-foreground hover:text-primary transition-colors duration-300 font-medium"
+              className="text-foreground hover:text-primary transition-colors duration-300 font-medium text-sm lg:text-base"
               data-testid="nav-projects"
             >
               Projects
             </button>
             <button
               onClick={() => scrollToSection("startup")}
-              className="text-foreground hover:text-primary transition-colors duration-300 font-medium"
+              className="text-foreground hover:text-primary transition-colors duration-300 font-medium text-sm lg:text-base"
               data-testid="nav-startup"
             >
               STARTIfie
             </button>
             <button
               onClick={() => scrollToSection("music")}
-              className="text-foreground hover:text-primary transition-colors duration-300 font-medium"
+              className="text-foreground hover:text-primary transition-colors duration-300 font-medium text-sm lg:text-base"
               data-testid="nav-music"
             >
               Music
             </button>
             <button
               onClick={() => scrollToSection("contact")}
-              className="text-foreground hover:text-primary transition-colors duration-300 font-medium"
+              className="text-foreground hover:text-primary transition-colors duration-300 font-medium text-sm lg:text-base"
               data-testid="nav-contact"
             >
               Contact

@@ -324,5 +324,53 @@
       width: 1px;
       height: 1px;
     }
+    
+    /* Mobile optimizations */
+    .glow {
+      box-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary);
+    }
+    
+    .glow-text {
+      text-shadow: 0 0 5px var(--primary), 0 0 10px var(--primary);
+    }
+    
+    .project-card:hover {
+      transform: translateY(-4px);
+    }
+    
+    .music-instrument:hover {
+      transform: scale(1.02);
+    }
+    
+    /* Reduce animations for performance */
+    .float {
+      animation: float 8s ease-in-out infinite;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .code-char {
+      font-size: 10px;
+    }
+    
+    /* Further mobile optimizations */
+    .terminal {
+      border-radius: calc(var(--radius) - 2px);
+    }
+    
+    .terminal-header {
+      padding: 8px 12px;
+    }
+    
+    .terminal-dot {
+      width: 10px;
+      height: 10px;
+    }
+    
+    /* Disable hover effects on very small screens */
+    .project-card:hover,
+    .music-instrument:hover {
+      transform: none;
+    }
   }
 }
