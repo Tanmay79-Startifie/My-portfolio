@@ -131,11 +131,11 @@
 @layer components {
   /* Glow effects */
   .glow {
-    box-shadow: 0 0 20px var(--primary), 0 0 40px var(--primary), 0 0 80px var(--primary);
+    box-shadow: 0 0 8px var(--primary), 0 0 16px var(--primary), 0 0 24px var(--primary);
   }
 
   .glow-text {
-    text-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary), 0 0 40px var(--primary);
+    text-shadow: 0 0 5px var(--primary), 0 0 10px var(--primary), 0 0 15px var(--primary);
   }
 
   /* Code rain animation */
@@ -148,6 +148,36 @@
     pointer-events: none;
     overflow: hidden;
     z-index: 1;
+  }
+
+  /* Grid animation background */
+  .grid-bg {
+    position: relative;
+  }
+
+  .grid-bg::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      linear-gradient(rgba(0, 255, 255, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 255, 255, 0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: gridMove 25s linear infinite;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  @keyframes gridMove {
+    0% {
+      transform: translate(0, 0);
+    }
+    100% {
+      transform: translate(40px, 40px);
+    }
   }
 
   .code-char {
@@ -282,9 +312,62 @@
   }
 }
 
+/* Matrix Code Rain Effect */
+.code-rain {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.8;
+  background: rgba(0, 0, 0, 0.9);
+  font-family: 'Courier New', monospace;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeInOut {
+  0%, 100% { opacity: 0; }
+  10%, 90% { opacity: 1; }
+}
+
+/* Flicker effect for the head character */
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes fadeInOut {
+  0%, 100% { opacity: 0.1; }
+  50% { opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 @layer utilities {
   @keyframes fall {
-    to {
+    0% {
+      transform: translateY(-100%);
+    }
+    100% {
       transform: translateY(100vh);
     }
   }
@@ -328,7 +411,7 @@
     
     /* Mobile optimizations */
     .glow {
-      box-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary);
+      box-shadow: 0 0 5px var(--primary), 0 0 10px var(--primary);
     }
     
     .glow-text {
@@ -374,4 +457,10 @@
       transform: none;
     }
   }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px) }
+  50% { transform: translateY(-8px) }
+  100% { transform: translateY(0px) }
 }

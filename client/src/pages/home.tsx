@@ -4,7 +4,7 @@ import AboutSection from "@/components/about-section";
 import ProjectsSection from "@/components/projects-section";
 import StartupSection from "@/components/startup-section";
 import MusicSection from "@/components/music-section";
-import ContactSection from "@/components/contact-section";
+import { ContactSection } from "@/components/contact-section";
 import Footer from "@/components/footer";
 
 export default function Home() {

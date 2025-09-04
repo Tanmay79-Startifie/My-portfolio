@@ -1,5 +1,6 @@
 import { Globe, Smartphone, TrendingUp, Share2, Rocket } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { TypingAnimation } from "./ui/typing-animation";
 
 export default function StartupSection() {
   const services = [
@@ -30,7 +31,7 @@ export default function StartupSection() {
   ];
 
   return (
-    <section id="startup" className="py-12 sm:py-16 lg:py-20 relative overflow-hidden scroll-mt-20">
+    <section id="startup" className="py-12 sm:py-16 lg:py-20 relative overflow-hidden scroll-mt-20 grid-bg">
       <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5"></div>
       
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -45,26 +46,68 @@ export default function StartupSection() {
 
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center mb-8 sm:mb-12 lg:mb-16">
           <div className="space-y-6 lg:space-y-8">
-            <div className="terminal p-4 sm:p-6" data-testid="startup-terminal">
-              <div className="terminal-header">
-                <div className="terminal-dot dot-red"></div>
-                <div className="terminal-dot dot-yellow"></div>
-                <div className="terminal-dot dot-green"></div>
-                <span className="text-muted-foreground ml-2">startifie@vision:~$</span>
+            <div className="terminal-header bg-foreground/5 border-b border-border/30 p-2 flex items-center">
+              <div className="flex space-x-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-green-500"></span>
               </div>
+              <span className="text-muted-foreground text-xs mx-auto font-mono">
+                <TypingAnimation text="startup@terminal:~$" speed={30} delay={300} startImmediately={true} className="inline-block" />
+              </span>
+            </div>
+            <div className="terminal p-4 sm:p-6" data-testid="startup-terminal">
               <div className="p-3 sm:p-4 space-y-1 sm:space-y-2 relative z-10 font-mono text-xs sm:text-sm">
-                <div className="text-secondary">$ cat mission.txt</div>
-                <div className="text-muted-foreground mt-4">
-                  "Making premium digital solutions accessible to every startup and small business, 
-                  regardless of their budget constraints."
+                <TypingAnimation 
+                  text="$ cat mission.txt" 
+                  speed={20} 
+                  delay={800}
+                  className="text-secondary block"
+                />
+                <TypingAnimation 
+                  text="Making premium digital solutions accessible to every startup and small business, regardless of their budget constraints." 
+                  speed={10} 
+                  delay={1000}
+                  className="text-muted-foreground mt-4 block"
+                />
+                <TypingAnimation 
+                  text="$ ls services/" 
+                  speed={20} 
+                  delay={2000}
+                  className="text-secondary block mt-4"
+                />
+                <div className="space-y-1">
+                  <TypingAnimation 
+                    text="✓ Web Development" 
+                    speed={10} 
+                    delay={2200}
+                    className="text-primary block"
+                  />
+                  <TypingAnimation 
+                    text="✓ Mobile Apps" 
+                    speed={10} 
+                    delay={2400}
+                    className="text-primary block"
+                  />
+                  <TypingAnimation 
+                    text="✓ Digital Marketing" 
+                    speed={10} 
+                    delay={2600}
+                    className="text-primary block"
+                  />
+                  <TypingAnimation 
+                    text="✓ Social Media" 
+                    speed={10} 
+                    delay={2800}
+                    className="text-primary block"
+                  />
                 </div>
-                <div className="mt-4 text-secondary">$ ls services/</div>
-                <div className="text-primary">✓ Web Development</div>
-                <div className="text-primary">✓ Mobile Apps</div>
-                <div className="text-primary">✓ Digital Marketing</div>
-                <div className="text-primary">✓ Social Media Management</div>
-                <div className="text-primary">✓ Brand Identity</div>
-                <div className="mt-4 text-secondary">$ █</div>
+                <TypingAnimation 
+                  text="$ █" 
+                  speed={20} 
+                  delay={3000}
+                  className="text-secondary block mt-4"
+                />
               </div>
             </div>
           </div>

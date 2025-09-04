@@ -1,18 +1,23 @@
-import { FaReact, FaNodeJs, FaPython, FaAndroid, FaDatabase } from "react-icons/fa";
-import { SiSwift } from "react-icons/si";
+import { FaReact, FaNodeJs, FaPython, FaJava, FaSwift } from "react-icons/fa";
+import { SiTypescript, SiJavascript, SiCplusplus, SiKotlin, SiDart } from "react-icons/si";
+import { TypingAnimation } from "./ui/typing-animation";
 
 export default function AboutSection() {
-  const skills = [
-    { icon: FaReact, name: "React", color: "text-primary" },
-    { icon: FaNodeJs, name: "Node.js", color: "text-secondary" },
-    { icon: FaPython, name: "Python", color: "text-accent" },
-    { icon: SiSwift, name: "Swift", color: "text-chart-4" },
-    { icon: FaAndroid, name: "Android", color: "text-secondary" },
-    { icon: FaDatabase, name: "MongoDB", color: "text-primary" }
+  const languages = [
+    { name: "TypeScript", icon: SiTypescript, color: "text-blue-500" },
+    { name: "JavaScript", icon: SiJavascript, color: "text-yellow-400" },
+    { name: "Python", icon: FaPython, color: "text-blue-400" },
+    { name: "Java", icon: FaJava, color: "text-red-500" },
+    { name: "C++", icon: SiCplusplus, color: "text-blue-600" },
+    { name: "React", icon: FaReact, color: "text-cyan-400" },
+    { name: "Node.js", icon: FaNodeJs, color: "text-green-500" },
+    { name: "Swift", icon: FaSwift, color: "text-orange-500" },
+    { name: "Kotlin", icon: SiKotlin, color: "text-purple-500" },
+    { name: "Dart", icon: SiDart, color: "text-blue-400" },
   ];
 
   return (
-    <section id="about" className="py-12 sm:py-16 lg:py-20 relative scroll-mt-20">
+    <section id="about" className="py-12 sm:py-16 lg:py-20 relative scroll-mt-20 grid-bg">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           <div className="space-y-6 lg:space-y-8">
@@ -21,7 +26,7 @@ export default function AboutSection() {
                 <span className="text-primary">&lt;</span>About<span className="text-primary">/&gt;</span>
               </h2>
               <div className="font-mono text-xs sm:text-sm text-muted-foreground mb-6 lg:mb-8" data-testid="terminal-prompt">
-                $ cat about_tanmay.txt
+                <TypingAnimation text="$ cat about_tanmay.txt" speed={30} delay={500} />
               </div>
             </div>
             
@@ -39,39 +44,108 @@ export default function AboutSection() {
               </p>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
-              {skills.map((skill, index) => (
-                <div key={skill.name} className="terminal p-3 sm:p-4 text-center" data-testid={`skill-${skill.name.toLowerCase()}`}>
-                  <skill.icon className={`text-xl sm:text-2xl ${skill.color} mb-1 sm:mb-2 mx-auto`} />
-                  <div className="font-mono text-xs sm:text-sm">{skill.name}</div>
-                </div>
-              ))}
+            <div className="mt-4">
+              <h3 className="text-sm sm:text-base font-mono text-muted-foreground mb-4">Languages & Technologies</h3>
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
+                {languages.map((language) => (
+                  <div 
+                    key={language.name}
+                    className={`group relative p-3 sm:p-4 rounded-lg border border-border bg-card/50 backdrop-blur-sm hover:bg-card/80 transition-all duration-300 cursor-default ${language.color}`}
+                    data-testid={`language-${language.name.toLowerCase()}`}
+                  >
+                    <div className="flex flex-col items-center">
+                      <language.icon className="text-2xl sm:text-3xl mb-2 group-hover:scale-110 transition-transform duration-300" />
+                      <span className="text-xs sm:text-sm font-medium text-foreground group-hover:font-semibold transition-all">
+                        {language.name}
+                      </span>
+                    </div>
+                    <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-primary/5 opacity-0 group-hover:opacity-100 rounded-lg transition-opacity duration-300 -z-10" />
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
           <div className="relative">
-            <div className="terminal p-4 sm:p-6 h-80 sm:h-96 font-mono text-xs sm:text-sm" data-testid="terminal-window">
-              <div className="terminal-header">
-                <div className="terminal-dot dot-red"></div>
-                <div className="terminal-dot dot-yellow"></div>
-                <div className="terminal-dot dot-green"></div>
-                <span className="text-muted-foreground ml-2">tanmay@portfolio:~$</span>
+            <div className="terminal-window bg-background/80 backdrop-blur-sm rounded-lg shadow-lg overflow-hidden border border-border/50 hover:border-primary/30 transition-all duration-300 group">
+              <div className="terminal-header bg-foreground/5 border-b border-border/30 p-2 flex items-center">
+                <div className="flex space-x-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                  <span className="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
+                  <span className="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+                </div>
+                <span className="text-muted-foreground text-xs mx-auto font-mono">
+                  <TypingAnimation text="about@terminal:~$" speed={30} delay={300} startImmediately={true} className="inline-block" />
+                </span>
               </div>
               <div className="p-3 sm:p-4 space-y-1 sm:space-y-2 relative z-10">
-                <div className="text-secondary text-xs sm:text-sm">$ ls -la skills/</div>
-                <div className="text-muted-foreground text-xs sm:text-sm">drwxr-xr-x frontend/</div>
-                <div className="text-muted-foreground text-xs sm:text-sm">drwxr-xr-x backend/</div>
-                <div className="text-muted-foreground text-xs sm:text-sm">drwxr-xr-x mobile/</div>
-                <div className="text-muted-foreground text-xs sm:text-sm">drwxr-xr-x databases/</div>
-                <div className="text-muted-foreground text-xs sm:text-sm">drwxr-xr-x devops/</div>
-                <div className="mt-2 sm:mt-4 text-secondary text-xs sm:text-sm">$ cat experience.json</div>
-                <div className="text-primary text-xs sm:text-sm">{"{"}</div>
+                <TypingAnimation 
+                  text="$ ls -la skills/" 
+                  speed={20} 
+                  delay={800}
+                  className="text-secondary text-xs sm:text-sm block"
+                />
+                <div className="space-y-1">
+                  <TypingAnimation 
+                    text="drwxr-xr-x frontend/" 
+                    speed={10} 
+                    delay={1000}
+                    className="text-muted-foreground text-xs sm:text-sm block"
+                  />
+                  <TypingAnimation 
+                    text="drwxr-xr-x backend/" 
+                    speed={10} 
+                    delay={1200}
+                    className="text-muted-foreground text-xs sm:text-sm block"
+                  />
+                  <TypingAnimation 
+                    text="drwxr-xr-x mobile/" 
+                    speed={10} 
+                    delay={1400}
+                    className="text-muted-foreground text-xs sm:text-sm block"
+                  />
+                  <TypingAnimation 
+                    text="drwxr-xr-x databases/" 
+                    speed={10} 
+                    delay={1600}
+                    className="text-muted-foreground text-xs sm:text-sm block"
+                  />
+                  <TypingAnimation 
+                    text="drwxr-xr-x devops/" 
+                    speed={10} 
+                    delay={1800}
+                    className="text-muted-foreground text-xs sm:text-sm block"
+                  />
+                </div>
+                <TypingAnimation 
+                  text="$ cat experience.json" 
+                  speed={20} 
+                  delay={2000}
+                  className="text-secondary text-xs sm:text-sm block mt-2 sm:mt-4"
+                />
+                <TypingAnimation 
+                  text="{" 
+                  speed={20} 
+                  delay={2200}
+                  className="text-primary text-xs sm:text-sm block"
+                />
                 <div className="ml-2 sm:ml-4 text-muted-foreground text-xs sm:text-sm">"years": 3+,</div>
                 <div className="ml-2 sm:ml-4 text-muted-foreground text-xs sm:text-sm">"projects": 25+,</div>
                 <div className="ml-2 sm:ml-4 text-muted-foreground text-xs sm:text-sm">"languages": ["JavaScript", "Python", "Swift", "Java"],</div>
                 <div className="ml-2 sm:ml-4 text-muted-foreground text-xs sm:text-sm">"frameworks": ["React", "Node.js", "Express", "React Native"],</div>
                 <div className="ml-2 sm:ml-4 text-muted-foreground text-xs sm:text-sm">"passion": "Building amazing things"</div>
-                <div className="text-primary text-xs sm:text-sm">{"}"}</div>
+                <TypingAnimation 
+                  text="}" 
+                  speed={20} 
+                  delay={2400}
+                  className="text-primary text-xs sm:text-sm block"
+                />
+                <TypingAnimation 
+                  text="$ █" 
+                  speed={20} 
+                  delay={2600}
+                  className="text-secondary text-xs sm:text-sm block mt-2 sm:mt-4"
+                />
                 <div className="mt-2 sm:mt-4 text-secondary text-xs sm:text-sm">$ █</div>
               </div>
             </div>
